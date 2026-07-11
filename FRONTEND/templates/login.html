@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Login — SecureBank{% endblock %}
+
+{# Hide nav bar on the login page #}
+{% block navbar %}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+  <div class="col-sm-10 col-md-6 col-lg-5">
+
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+
+        <!-- Header -->
+        <div class="text-center mb-4">
+          <h2 class="fw-bold text-primary">🏦 SecureBank</h2>
+          <p class="text-muted">Sign in to your account</p>
+        </div>
+
+        <!-- Error alert -->
+        {% if error %}
+        <div class="alert alert-danger" role="alert">
+          {{ error }}
+        </div>
+        {% endif %}
+
+        <!-- Login form -->
+        <form method="post" action="{{ url_for('auth.login') }}" novalidate>
+          <div class="mb-3">
+            <label for="username" class="form-label fw-semibold">Username</label>
+            <input
+              type="text"
+              class="form-control"
+              id="username"
+              name="username"
+              placeholder="Enter your username"
+              autocomplete="username"
+              required
+            />
+          </div>
+
+          <div class="mb-4">
+            <label for="password" class="form-label fw-semibold">Password</label>
+            <input
+              type="password"
+              class="form-control"
+              id="password"
+              name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary btn-lg">Login</button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+
+    <p class="text-center text-muted mt-3" style="font-size: 0.85rem;">
+      Demo credentials: alice / password123
+    </p>
+
+  </div>
+</div>
+{% endblock %}

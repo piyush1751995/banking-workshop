@@ -1,0 +1,31 @@
+/* SecureBank — custom overrides on top of Bootstrap 5 */
+
+body {
+  min-height: 100vh;
+}
+
+/* Give cards a subtle top border accent */
+.card {
+  border-top: 3px solid #0d6efd;
+}
+
+/* Balance figure on dashboard */
+.display-4 {
+  letter-spacing: -1px;
+}
+
+/* Consistent form focus ring */
+.form-control:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.2);
+}
+
+/* Footer spacing */
+footer {
+  margin-top: 3rem;
+  padding: 1rem 0;
+  border-top: 1px solid #dee2e6;
+  text-align: center;
+  color: #6c757d;
+  font-size: 0.8rem;
+}

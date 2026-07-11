@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Withdraw — SecureBank{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-sm-10 col-md-6 col-lg-5">
+
+    <h3 class="mb-1">Withdraw Funds</h3>
+
+    {% if current_balance is defined %}
+    <p class="text-muted mb-4">
+      Available balance: <strong>£{{ "%.2f"|format(current_balance) }}</strong>
+    </p>
+    {% endif %}
+
+    <!-- Error alert -->
+    {% if error %}
+    <div class="alert alert-danger" role="alert">
+      {{ error }}
+    </div>
+    {% endif %}
+
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+
+        <form method="post" action="{{ url_for('transactions.withdraw') }}" novalidate>
+          <div class="mb-3">
+            <label for="amount" class="form-label fw-semibold">Amount (£)</label>
+            <input
+              type="number"
+              class="form-control form-control-lg"
+              id="amount"
+              name="amount"
+              placeholder="0.00"
+              step="0.01"
+              min="0.01"
+              required
+            />
+          </div>
+
+          <div class="d-grid mb-2">
+            <button type="submit" class="btn btn-warning btn-lg">Withdraw</button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+
+    <div class="mt-3">
+      <a href="{{ url_for('dashboard.dashboard') }}" class="btn btn-outline-secondary">
+        &larr; Back to Dashboard
+      </a>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}
